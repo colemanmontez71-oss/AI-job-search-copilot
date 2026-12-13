@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerPilot AI · Your autonomous job search agent</title>
+  <meta name="description" content="CareerPilot AI finds roles that fit, scores every match, tailors your resume and cover letter, and tracks each application. Nothing is sent without your approval." />
+  <meta property="og:title" content="CareerPilot AI · Your job search, on autopilot" />
+  <meta property="og:description" content="Find, score, tailor, track. You approve every move." />
+  <meta property="og:type" content="website" />
+
+  <!-- Inline SVG Favicon -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23C6F24E%22/><text x=%2250%22 y=%2272%22 font-size=%2260%22 text-anchor=%22middle%22>✦</text></svg>" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    :root {
+      --ink: #0E0F1A;
+      --muted: #5B6075;
+      --bg: #F7F7FB;
+      --violet: #5B3DF5;
+      --lime: #C6F24E;
+      --line: #E6E6EF;
+    }
+
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: Manrope, system-ui, sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+    }
+
+    .display {
+      font-family: "Bricolage Grotesque", sans-serif;
+      letter-spacing: -0.03em;
+    }
+
+    .glow {
+      background:
+        radial-gradient(60% 60% at 70% 20%, rgba(91, 61, 245, .35), transparent 70%),
+        radial-gradient(40% 40% at 10% 80%, rgba(198, 242, 78, .25), transparent 70%),
+        rgb(14, 15, 26);
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      border-radius: 999px;
+      font-weight: 700;
+      padding: .9rem 1.5rem;
+      transition: transform .15s ease, opacity .15s ease;
+    }
+    .btn:hover { transform: translateY(-2px); }
+
+    .float { animation: f 6s ease-in-out infinite; }
+    @keyframes f { 50% { transform: translateY(-10px); } }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity .6s ease, transform .6s ease;
+    }
+    .reveal.in {
+      opacity: 1;
+      transform: none;
+    }
+
+    /* Clean FAQ summary marker and dynamic + / – icon toggle */
+    summary { list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    details .faq-icon::after { content: "+"; }
+    details[open] .faq-icon::after { content: "–"; }
+
+    @media (prefers-reduced-motion: reduce) {
+      .reveal { opacity: 1; transform: none; transition: none; }
+      .float { animation: none; }
+    }
+  </style>
+</head>
+<body id="top" class="overflow-x-hidden">
+
+  <!-- ==================== HERO & NAVIGATION ==================== -->
+  <header class="glow text-white">
+    <nav class="max-w-6xl mx-auto flex items-center justify-between px-6 py-6 gap-4">
+      <a href="#top" class="display text-xl font-bold flex items-center gap-2 shrink-0">
+        <span class="w-8 h-8 rounded-lg grid place-items-center" style="background:var(--lime);color:#0E0F1A">✦</span>
+        CareerPilot AI
+      </a>
+
+      <div class="hidden md:flex items-center gap-8 text-sm text-white/75">
+        <a href="#features" class="hover:text-white transition">Features</a>
+        <a href="#how" class="hover:text-white transition">How it works</a>
+        <a href="#proof" class="hover:text-white transition">Stories</a>
+        <a href="#faq" class="hover:text-white transition">FAQ</a>
+        <a href="#cta" style="color:var(--lime)" class="font-semibold hover:opacity-90 transition">Early access</a>
+      </div>
+
+      <a href="#cta" class="btn text-sm shrink-0" style="background:#fff;color:#0E0F1A;padding:.6rem 1.15rem">
+        Join early access
+      </a>
+    </nav>
+
+    <section class="max-w-6xl mx-auto px-6 pt-10 pb-24 grid lg:grid-cols-2 gap-14 items-center">
+      <div>
+        <p class="text-sm font-semibold mb-5" style="color:var(--lime)">Early access open · Free during launch</p>
+        <h1 class="display text-5xl md:text-7xl font-extrabold leading-[0.95]">Your job search, on autopilot.</h1>
+        <p class="mt-6 text-lg text-white/75 max-w-lg font-medium">
+          CareerPilot AI finds roles that fit, scores every match, tailors your resume and cover letter, and tracks each application. You stay in control: nothing is sent without your approval.
+        </p>
+
+        <div class="mt-9 flex flex-wrap gap-3">
+          <a href="#cta" class="btn" style="background:var(--lime);color:#0E0F1A">Join early access →</a>
+          <a href="#how" class="btn border border-white/25 hover:bg-white/10">See how it works</a>
+        </div>
+
+        <p class="mt-6 text-sm text-white/55">
+          No credit card required. Web app included during launch · Mobile App available with Pro.
+        </p>
+      </div>
+
+      <!-- Interactive Product Preview Card -->
+      <div class="relative float">
+        <div class="reveal card p-5 text-[var(--ink)] shadow-2xl">
+          <div class="flex justify-between items-center">
+            <p class="text-xs font-semibold text-[var(--muted)]">DAILY AGENT BRIEFING</p>
+            <span class="text-xs px-2.5 py-1 rounded-full bg-green-100 text-green-700 font-semibold">Live</span>
+          </div>
+          <p class="display text-2xl font-bold mt-2">Good morning, Jordan!</p>
+
+          <div class="grid grid-cols-3 gap-3 mt-4 text-center">
+            <div class="rounded-xl p-3" style="background:#F1EEFF">
+              <p class="display text-2xl font-bold" style="color:var(--violet)">6</p>
+              <p class="text-xs text-[var(--muted)]">Discovered</p>
+            </div>
+            <div class="rounded-xl p-3" style="background:#F1EEFF">
+              <p class="display text-2xl font-bold" style="color:var(--violet)">4</p>
+              <p class="text-xs text-[var(--muted)]">High match</p>
+            </div>
+            <div class="rounded-xl p-3" style="background:#F1EEFF">
+              <p class="display text-2xl font-bold" style="color:var(--violet)">1</p>
+              <p class="text-xs text-[var(--muted)]">Interview</p>
+            </div>
+          </div>
+
+          <div class="mt-4 space-y-2">
+            <div class="flex items-center gap-3 p-3 rounded-xl border border-[var(--line)]">
+              <span class="display font-bold w-12 text-center rounded-lg py-1 shrink-0" style="background:var(--lime)">94%</span>
+              <div class="text-sm min-w-0">
+                <p class="font-bold truncate">Senior Frontend &amp; AI Workflow Engineer</p>
+                <p class="text-[var(--muted)] text-xs truncate">StripeFlow Labs · $155k–$182k · Remote</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl border border-[var(--line)]">
+              <span class="display font-bold w-12 text-center rounded-lg py-1 shrink-0" style="background:var(--lime)">91%</span>
+              <div class="text-sm min-w-0">
+                <p class="font-bold truncate">Full-Stack Web &amp; Platform Engineer</p>
+                <p class="text-[var(--muted)] text-xs truncate">OrbitPay Financial · $148k–$174k · Remote</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-3 p-3 rounded-xl border border-[var(--line)]">
+              <span class="display font-bold w-12 text-center rounded-lg py-1 shrink-0" style="background:#E8E6F5">89%</span>
+              <div class="text-sm min-w-0">
+                <p class="font-bold truncate">Lead Data &amp; Analytics Engineer</p>
+                <p class="text-[var(--muted)] text-xs truncate">QuantPulse Analytics · Hybrid, Austin</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hidden sm:block absolute -left-8 -bottom-8 card px-4 py-3 shadow-xl text-[var(--ink)] text-sm">
+          <b>Cover letter ready</b><br />
+          <span class="text-[var(--muted)]">Awaiting your approval</span>
+        </div>
+      </div>
+    </section>
+  </header>
+
+  <!-- ==================== JOB BOARDS BAR ==================== -->
+  <section class="border-b border-[var(--line)] bg-white">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-wrap justify-center md:justify-between gap-6 text-[var(--muted)] font-semibold text-sm">
+      <span>Searches across</span>
+      <span>LinkedIn</span>
+      <span>Indeed</span>
+      <span>Glassdoor</span>
+      <span>Google Jobs</span>
+      <span>ZipRecruiter</span>
+      <span>Company career sites</span>
+    </div>
+  </section>
+
+  <!-- ==================== FEATURES ==================== -->
+  <section id="features" class="max-w-6xl mx-auto px-6 py-24">
+    <h2 class="display text-4xl md:text-5xl font-bold max-w-2xl">Everything a great recruiter would do for you.</h2>
+    <p class="mt-4 text-[var(--muted)] text-lg max-w-xl">One agent for the whole search, from first match to offer.</p>
+
+    <div class="mt-12 grid md:grid-cols-3 gap-5">
+      <div class="reveal card p-7 md:col-span-2" style="background: var(--violet); color: #ffffff; border: 0;">
+        <p class="display text-6xl font-extrabold">94%</p>
+        <h3 class="display text-2xl font-bold mt-4">Match scoring you can inspect</h3>
+        <p class="mt-2 text-white/80 max-w-md">
+          Every role is scored against your verified profile, with a full breakdown. Shortlist or dismiss roles fast, and filter by remote, hybrid, or onsite.
+        </p>
+      </div>
+
+      <div class="reveal card p-7">
+        <div class="text-3xl" aria-hidden="true">📄</div>
+        <h3 class="display text-xl font-bold mt-4">ATS-tailored resumes</h3>
+        <p class="mt-2 text-[var(--muted)]">Aligns your real achievements to each job's keywords.</p>
+      </div>
+
+      <div class="reveal card p-7">
+        <div class="text-3xl" aria-hidden="true">✉️</div>
+        <h3 class="display text-xl font-bold mt-4">Cover letters &amp; outreach</h3>
+        <p class="mt-2 text-[var(--muted)]">Follow-ups, recruiter messages, thank-you notes, and interview prep drafted for you.</p>
+      </div>
+
+      <div class="reveal card p-7">
+        <div class="text-3xl" aria-hidden="true">🗂️</div>
+        <h3 class="display text-xl font-bold mt-4">Pipeline tracking</h3>
+        <p class="mt-2 text-[var(--muted)]">Kanban or spreadsheet view, with follow-up and interview dates. Export to CSV anytime.</p>
+      </div>
+
+      <div class="reveal card p-7" style="background: var(--lime); border: 0;">
+        <div class="text-3xl" aria-hidden="true">🛡️</div>
+        <h3 class="display text-xl font-bold mt-4">Zero-fabrication rule</h3>
+        <p class="mt-2">Grounded strictly in your profile, and never auto-sent. You authorize every message.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== HOW IT WORKS ==================== -->
+  <section id="how" class="bg-white border-y border-[var(--line)]">
+    <div class="max-w-6xl mx-auto px-6 py-24">
+      <h2 class="display text-4xl md:text-5xl font-bold">Live in three steps.</h2>
+      <div class="mt-12 grid md:grid-cols-3 gap-10">
+        <div>
+          <p class="display text-5xl font-extrabold" style="color:var(--violet)">01</p>
+          <h3 class="display text-xl font-bold mt-3">Upload your resume</h3>
+          <p class="mt-2 text-[var(--muted)]">The parser extracts your verified skills, history, and preferences.</p>
+        </div>
+        <div>
+          <p class="display text-5xl font-extrabold" style="color:var(--violet)">02</p>
+          <h3 class="display text-xl font-bold mt-3">Review your matches</h3>
+          <p class="mt-2 text-[var(--muted)]">Wake up to a daily briefing of top-scored roles tailored to your criteria.</p>
+        </div>
+        <div>
+          <p class="display text-5xl font-extrabold" style="color:var(--violet)">03</p>
+          <h3 class="display text-xl font-bold mt-3">Approve and apply</h3>
+          <p class="mt-2 text-[var(--muted)]">Tailored materials are ready. Review, authorize submission, and track every stage.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== SOCIAL PROOF ==================== -->
+  <section id="proof" class="max-w-6xl mx-auto px-6 py-24">
+    <div class="grid grid-cols-2 md:grid-cols-4 gap-6 text-center mb-14">
+      <div>
+        <p class="display text-4xl font-extrabold">12k+</p>
+        <p class="text-sm text-[var(--muted)]">job seekers on the beta</p>
+      </div>
+      <div>
+        <p class="display text-4xl font-extrabold">3.2×</p>
+        <p class="text-sm text-[var(--muted)]">more interviews</p>
+      </div>
+      <div>
+        <p class="display text-4xl font-extrabold">9 hrs</p>
+        <p class="text-sm text-[var(--muted)]">saved per week</p>
+      </div>
+      <div>
+        <p class="display text-4xl font-extrabold">4.9★</p>
+        <p class="text-sm text-[var(--muted)]">average rating</p>
+      </div>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-5">
+      <figure class="reveal card p-7">
+        <blockquote class="text-lg">“I stopped spending evenings rewriting my resume. Three weeks in, I had two offers.”</blockquote>
+        <figcaption class="mt-5 text-sm">
+          <b>Priya M.</b><br />
+          <span class="text-[var(--muted)]">Frontend Engineer</span>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal card p-7">
+        <blockquote class="text-lg">“The match scores are honest. I only applied where I actually fit, and recruiters noticed.”</blockquote>
+        <figcaption class="mt-5 text-sm">
+          <b>Marcus D.</b><br />
+          <span class="text-[var(--muted)]">Data Analyst</span>
+        </figcaption>
+      </figure>
+
+      <figure class="reveal card p-7">
+        <blockquote class="text-lg">“Knowing nothing goes out without my approval made me trust it from day one.”</blockquote>
+        <figcaption class="mt-5 text-sm">
+          <b>Elena R.</b><br />
+          <span class="text-[var(--muted)]">Product Operations Manager</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <p class="mt-6 text-xs text-[var(--muted)]">Sample testimonials and figures shown for launch preview.</p>
+  </section>
+
+  <!-- ==================== FAQ (WITH DYNAMIC + / – TOGGLE) ==================== -->
+  <section id="faq" class="max-w-3xl mx-auto px-6 pb-24">
+    <h2 class="display text-4xl md:text-5xl font-bold">Questions, answered.</h2>
+    <div class="mt-10 space-y-3">
+      <details class="reveal card p-6" open>
+        <summary class="display text-lg font-bold cursor-pointer flex items-center justify-between gap-4">
+          <span>Is my personal data private?</span>
+          <span class="faq-icon text-xl font-bold shrink-0" aria-hidden="true"></span>
+        </summary>
+        <p class="mt-3 text-[var(--muted)]">
+          Your profile is used only to score matches and draft your materials. Everything the agent writes is grounded in details you've verified, and nothing goes to an employer until you choose to apply.
+        </p>
+      </details>
+
+      <details class="reveal card p-6">
+        <summary class="display text-lg font-bold cursor-pointer flex items-center justify-between gap-4">
+          <span>Will it apply or send messages without me?</span>
+          <span class="faq-icon text-xl font-bold shrink-0" aria-hidden="true"></span>
+        </summary>
+        <p class="mt-3 text-[var(--muted)]">
+          Never. Resumes, cover letters, follow-ups, and recruiter messages wait in an approval queue. You review each one, then authorize submission yourself.
+        </p>
+      </details>
+
+      <details class="reveal card p-6">
+        <summary class="display text-lg font-bold cursor-pointer flex items-center justify-between gap-4">
+          <span>Which job boards does it search?</span>
+          <span class="faq-icon text-xl font-bold shrink-0" aria-hidden="true"></span>
+        </summary>
+        <p class="mt-3 text-[var(--muted)]">
+          LinkedIn, Indeed, Glassdoor, Google Jobs, ZipRecruiter, and company career sites. You can also paste any job description to score it and add it to your pipeline.
+        </p>
+      </details>
+
+      <details class="reveal card p-6">
+        <summary class="display text-lg font-bold cursor-pointer flex items-center justify-between gap-4">
+          <span>Does it make anything up on my resume?</span>
+          <span class="faq-icon text-xl font-bold shrink-0" aria-hidden="true"></span>
+        </summary>
+        <p class="mt-3 text-[var(--muted)]">
+          No. The zero-fabrication rule means tailoring only reorders and rephrases your real achievements to match each job's keywords.
+        </p>
+      </details>
+
+      <details class="reveal card p-6">
+        <summary class="display text-lg font-bold cursor-pointer flex items-center justify-between gap-4">
+          <span>Is there a mobile app?</span>
+          <span class="faq-icon text-xl font-bold shrink-0" aria-hidden="true"></span>
+        </summary>
+        <p class="mt-3 text-[var(--muted)]">
+          Yes—the CareerPilot AI web app is free during early access, and dedicated iOS &amp; Android mobile app access is available as a Pro upgrade.
+        </p>
+      </details>
+    </div>
+  </section>
+
+  <!-- ==================== EARLY ACCESS NETLIFY FORM ==================== -->
+  <section id="cta" class="px-6 pb-24">
+    <div class="glow max-w-6xl mx-auto rounded-[28px] text-white text-center px-6 py-20">
+      <h2 class="display text-4xl md:text-6xl font-extrabold max-w-3xl mx-auto">Land your next role faster.</h2>
+      <p class="mt-5 text-white/75 text-lg">Join the early-access list. Free web access during launch.</p>
+
+      <form
+        id="signup"
+        name="early-access"
+        method="POST"
+        action="/?success=1"
+        data-netlify="true"
+        netlify-honeypot="bot-field"
+        class="mt-9 mx-auto max-w-md"
+      >
+        <input type="hidden" name="form-name" value="early-access" />
+        <p class="hidden">
+          <label>Don't fill this out: <input name="bot-field" /></label>
+        </p>
+
+        <div class="flex flex-col sm:flex-row gap-3">
+          <label for="email" class="sr-only">Email address</label>
+          <input
+            id="email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@email.com"
+            class="flex-1 rounded-full px-6 py-4 text-[var(--ink)] bg-white outline-none focus:ring-4 focus:ring-[var(--lime)]/60"
+          />
+          <button type="submit" class="btn justify-center" style="background:var(--lime);color:#0E0F1A">
+            Get early access →
+          </button>
+        </div>
+
+        <p id="signup-msg" class="mt-4 text-sm text-white/65" role="status" aria-live="polite">
+          Free during launch. No spam, unsubscribe anytime.
+        </p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="max-w-6xl mx-auto px-6 pb-10 flex flex-col sm:flex-row justify-between gap-3 text-sm text-[var(--muted)]">
+    <span class="display font-bold text-[var(--ink)]">CareerPilot AI</span>
+    <span>© 2026 CareerPilot AI. All rights reserved. Mobile App available with Pro.</span>
+  </footer>
+
+  <!-- ==================== INTERACTIVITY & NETLIFY FORM HANDLER ==================== -->
+  <script>
+    // 1. Clear any stale Service Workers from previous deployments so visitors always see this live page
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations()
+        .then((regs) => regs.forEach((reg) => reg.unregister()))
+        .catch(() => {});
+    }
+
+    // 2. Scroll-triggered reveal animations
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (e.isIntersecting) {
+          e.target.classList.add('in');
+          io.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
+
+    // 3. Async Netlify Forms submission with user-friendly inline feedback
+    const form = document.getElementById('signup');
+    const msg = document.getElementById('signup-msg');
+
+    if (form) {
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const btn = form.querySelector('button[type="submit"]');
+        if (btn) {
+          btn.disabled = true;
+          btn.textContent = 'Sending…';
+        }
+        try {
+          const res = await fetch('/', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+            body: new URLSearchParams(new FormData(form)).toString()
+          });
+          if (!res.ok) throw new Error('Form submission failed');
+          form.innerHTML =
+            '<p class="display text-2xl font-bold" style="color:var(--lime)">You\'re on the list ✦</p>' +
+            '<p class="mt-2 text-white/75">Watch your inbox. We\'ll send your early-access invite soon.</p>';
+        } catch (err) {
+          if (btn) {
+            btn.disabled = false;
+            btn.textContent = 'Get early access →';
+          }
+          if (msg) {
+            msg.textContent = 'Something went wrong. Please try again once deployed on Netlify.';
+            msg.style.color = '#ffb4b4';
+          }
+        }
+      });
+    }
+  </script>
+</body>
+</html>
